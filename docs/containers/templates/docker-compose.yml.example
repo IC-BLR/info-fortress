@@ -1,0 +1,25 @@
+# Example — copy to repo root as docker-compose.yml and edit.
+# Set compose_file: docker-compose.yml in deploy/oci/images.yaml (default).
+
+services:
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+    image: my-org/api:dev
+    ports:
+      - "8000:8000"
+    environment:
+      LOG_LEVEL: info
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # web:
+  #   build:
+  #     context: ./services/web
+  #   image: my-org/web:dev
+  #   ports:
+  #     - "8080:80"

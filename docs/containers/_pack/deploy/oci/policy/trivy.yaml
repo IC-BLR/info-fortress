@@ -1,0 +1,7 @@
+severity:
+  fail_on:
+    - CRITICAL
+    - HIGH
+allowlist: []
+scanners:
+  - vuln

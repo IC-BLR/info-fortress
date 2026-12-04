@@ -1,0 +1,27 @@
+# OCI image manifest for info-fortress
+version: 1
+registry_prefix: info-fortress
+compose_file: docker-compose.yml
+
+images:
+  - id: backend
+    product: info-fortress
+    component: backend
+    description: Info Fortress FastAPI backend (Ollama + DuckDB)
+    context: backend
+    dockerfile: Dockerfile
+    local_image: info-fortress/backend:dev
+    platforms:
+      - linux/amd64
+      - linux/arm64
+
+  - id: frontend
+    product: info-fortress
+    component: frontend
+    description: Info Fortress React static UI behind nginx
+    context: frontend
+    dockerfile: Dockerfile
+    local_image: info-fortress/frontend:dev
+    platforms:
+      - linux/amd64
+      - linux/arm64

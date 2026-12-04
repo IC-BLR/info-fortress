@@ -1,0 +1,24 @@
+# OCI image manifest — copy to deploy/oci/images.yaml and edit for your repo.
+version: 1
+registry_prefix: my-org
+compose_file: docker-compose.yml
+
+images:
+  - id: api
+    product: my-product
+    component: api
+    description: Example HTTP API (replace paths and tags)
+    context: services/api
+    dockerfile: Dockerfile
+    local_image: my-org/api:dev
+    platforms:
+      - linux/amd64
+  # - id: web
+  #   product: my-product
+  #   component: frontend
+  #   description: Static UI behind nginx
+  #   context: services/web
+  #   dockerfile: Dockerfile
+  #   local_image: my-org/web:dev
+  #   platforms:
+  #     - linux/amd64

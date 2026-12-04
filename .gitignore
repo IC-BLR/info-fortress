@@ -26,3 +26,6 @@ __MACOSX/
 
 # Logs
 *.log
+
+# OCI runtime artifacts and local certs
+.run/
